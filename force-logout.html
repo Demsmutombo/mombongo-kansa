@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔓 Force Logout - Mombongo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .warning strong {
+            color: #856404;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 5px;
+        }
+
+        .btn-danger {
+            background: linear-gradient(195deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn-info {
+            background: linear-gradient(195deg, #17a2b8 0%, #138496 100%);
+            color: white;
+        }
+
+        .btn-info:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(23, 162, 184, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(195deg, #28a745 0%, #218838 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .info-box h3 {
+            color: #17a2b8;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+        }
+
+        .info-box li {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 Force Logout & Reset</h1>
+        <p>Utilisez cette page pour nettoyer toutes les données d'authentification et redémarrer l'application en mode login.</p>
+
+        <div class="warning">
+            <strong>⚠️ Attention :</strong> Cette action va supprimer toutes vos données de connexion locales. Vous serez redirigé vers la page de login.
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-danger" onclick="forceLogout()">
+                🔓 Force Logout & Nettoyer
+            </button>
+            <button class="btn btn-info" onclick="viewData()">
+                👁️ Voir les données stockées
+            </button>
+            <button class="btn btn-success" onclick="goToLogin()">
+                🚀 Aller au Login
+            </button>
+        </div>
+
+        <div id="status" class="status"></div>
+
+        <div class="info-box">
+            <h3>📋 Ce que fait le nettoyage :</h3>
+            <ul>
+                <li>✅ Supprime le token d'authentification</li>
+                <li>✅ Supprime les données utilisateur</li>
+                <li>✅ Supprime les données de société</li>
+                <li>✅ Nettoie tout le localStorage Mombongo</li>
+                <li>✅ Redirige vers /login</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>🧪 Pour tester le login :</h3>
+            <ul>
+                <li>1. Cliquez sur "Force Logout & Nettoyer"</li>
+                <li>2. Vous serez redirigé vers /login</li>
+                <li>3. Testez la connexion avec un identifiant de société</li>
+                <li>4. Format : XXX-1001 (ex: LJC-1001)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function forceLogout() {
+            try {
+                // Supprimer toutes les données d'authentification
+                localStorage.removeItem('mombongo_auth_token')
+                localStorage.removeItem('mombongo_user_data')
+                localStorage.removeItem('mombongo_societe_data')
+                localStorage.removeItem('token')
+                
+                // Nettoyer tout le localStorage Mombongo
+                Object.keys(localStorage).forEach(key => {
+                    if (key.startsWith('mombongo_')) {
+                        localStorage.removeItem(key)
+                    }
+                })
+                
+                // Nettoyer aussi le sessionStorage
+                sessionStorage.clear()
+                
+                showStatus('✅ Déconnexion forcée réussie ! Redirection vers /login...', 'success')
+                
+                // Rediriger vers login après 1.5 secondes
+                setTimeout(() => {
+                    window.location.href = '/login'
+                }, 1500)
+            } catch (error) {
+                showStatus('❌ Erreur lors du nettoyage : ' + error.message, 'error')
+            }
+        }
+
+        function viewData() {
+            const token = localStorage.getItem('mombongo_auth_token')
+            const user = localStorage.getItem('mombongo_user_data')
+            const societe = localStorage.getItem('mombongo_societe_data')
+            
+            let message = '<strong>📊 Données stockées :</strong><br><br>'
+            message += '<strong>Token :</strong> ' + (token ? '✅ Présent' : '❌ Absent') + '<br>'
+            message += '<strong>User :</strong> ' + (user ? '✅ Présent (' + user.substring(0, 50) + '...)' : '❌ Absent') + '<br>'
+            message += '<strong>Société :</strong> ' + (societe ? '✅ Présent' : '❌ Absent') + '<br><br>'
+            
+            if (!token && !user && !societe) {
+                message += '<strong style="color: green;">✅ Aucune donnée - Prêt pour le test login</strong>'
+            } else {
+                message += '<strong style="color: orange;">⚠️ Données présentes - Utilisez "Force Logout" pour nettoyer</strong>'
+            }
+            
+            showStatus(message, 'success')
+        }
+
+        function goToLogin() {
+            window.location.href = '/login'
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('status')
+            statusDiv.innerHTML = message
+            statusDiv.className = 'status ' + type
+        }
+
+        // Afficher l'état au chargement
+        window.onload = function() {
+            const hasData = localStorage.getItem('mombongo_auth_token') || 
+                           localStorage.getItem('mombongo_user_data') || 
+                           localStorage.getItem('mombongo_societe_data')
+            
+            if (hasData) {
+                showStatus('⚠️ Des données de connexion sont présentes. Cliquez sur "Force Logout" pour nettoyer.', 'error')
+            } else {
+                showStatus('✅ Aucune donnée de connexion. Vous pouvez tester le login !', 'success')
+            }
+        }
+    </script>
+</body>
+</html>
+

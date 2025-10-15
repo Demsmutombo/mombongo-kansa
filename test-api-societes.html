@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Sociétés</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-primary {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            border: 1px solid #dee2e6;
+        }
+        .success {
+            color: #28a745;
+        }
+        .error {
+            color: #dc3545;
+        }
+        .info {
+            color: #17a2b8;
+        }
+        h3 {
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Test API Sociétés Mombongo</h1>
+        <p>Cet outil teste la connexion à l'API pour récupérer les sociétés.</p>
+
+        <div style="margin: 20px 0;">
+            <button class="btn-primary" onclick="testAPI()">Tester GET /api/Societes</button>
+            <button class="btn-secondary" onclick="testAPIwithAuth()">Tester avec Token</button>
+            <button class="btn-secondary" onclick="clearResults()">Effacer</button>
+        </div>
+
+        <h3>📡 Résultats :</h3>
+        <div id="results"></div>
+
+        <h3>📊 Données JSON :</h3>
+        <pre id="jsonData">Cliquez sur un bouton pour tester...</pre>
+    </div>
+
+    <script>
+        const API_BASE = 'https://mombongo.asdc-rdc.org';
+        
+        function log(message, type = 'info') {
+            const results = document.getElementById('results');
+            const color = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
+            results.innerHTML += `<p class="${color}">${message}</p>`;
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('jsonData').textContent = 'Cliquez sur un bouton pour tester...';
+        }
+
+        async function testAPI() {
+            clearResults();
+            log('🔄 Test de l\'API sans authentification...', 'info');
+            log(`📡 URL: ${API_BASE}/api/Societes`, 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/Societes`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                log(`📥 Status: ${response.status} ${response.statusText}`, 
+                    response.ok ? 'success' : 'error');
+
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ Succès ! ${Array.isArray(data) ? data.length : 0} sociétés récupérées`, 'success');
+                    document.getElementById('jsonData').textContent = JSON.stringify(data, null, 2);
+                    
+                    // Afficher la structure
+                    if (Array.isArray(data) && data.length > 0) {
+                        log('📋 Structure du premier élément:', 'info');
+                        log(Object.keys(data[0]).join(', '), 'info');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Erreur: ${errorText}`, 'error');
+                    document.getElementById('jsonData').textContent = errorText;
+                }
+            } catch (error) {
+                log(`❌ Erreur de connexion: ${error.message}`, 'error');
+                log('💡 Possible cause: CORS, Serveur inaccessible, ou endpoint inexistant', 'error');
+                document.getElementById('jsonData').textContent = error.toString();
+            }
+        }
+
+        async function testAPIwithAuth() {
+            clearResults();
+            log('🔄 Test de l\'API avec token...', 'info');
+            
+            // Récupérer le token du localStorage
+            const token = localStorage.getItem('mombongo_auth_token');
+            
+            if (!token) {
+                log('❌ Aucun token trouvé. Connectez-vous d\'abord dans l\'application.', 'error');
+                return;
+            }
+
+            log(`🔑 Token trouvé: ${token.substring(0, 20)}...`, 'info');
+            log(`📡 URL: ${API_BASE}/api/Societes`, 'info');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/Societes`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                log(`📥 Status: ${response.status} ${response.statusText}`, 
+                    response.ok ? 'success' : 'error');
+
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ Succès ! ${Array.isArray(data) ? data.length : 0} sociétés récupérées`, 'success');
+                    document.getElementById('jsonData').textContent = JSON.stringify(data, null, 2);
+                    
+                    // Afficher la structure
+                    if (Array.isArray(data) && data.length > 0) {
+                        log('📋 Champs disponibles:', 'info');
+                        log(Object.keys(data[0]).join(', '), 'info');
+                    }
+                } else {
+                    const errorText = await response.text();
+                    log(`❌ Erreur: ${errorText}`, 'error');
+                    document.getElementById('jsonData').textContent = errorText;
+                }
+            } catch (error) {
+                log(`❌ Erreur de connexion: ${error.message}`, 'error');
+                document.getElementById('jsonData').textContent = error.toString();
+            }
+        }
+    </script>
+</body>
+</html>
+

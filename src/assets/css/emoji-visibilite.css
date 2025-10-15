@@ -1,0 +1,606 @@
+/**
+ * EMOJIS BLANCS POUR MEILLEURE VISIBILITÉ
+ * Garde les couleurs de fond originales mais rend tous les emojis blancs
+ */
+
+/* ============================================
+   EMOJIS BLANCS DANS TOUS LES CONTEXTES
+   ============================================ */
+
+/* Emojis dans les boutons - RENFORCÉ */
+.btn i,
+.btn .material-symbols-rounded,
+.btn .fas,
+.btn .far,
+.btn .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)) !important;
+}
+
+/* Emojis dans les en-têtes de modales - RENFORCÉ */
+.modal-header i,
+.modal-header .material-symbols-rounded,
+.modal-header .fas,
+.modal-header .far,
+.modal-header .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Emojis dans les en-têtes de cartes - RENFORCÉ */
+.card-header i,
+.card-header .material-symbols-rounded,
+.card-header .fas,
+.card-header .far,
+.card-header .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Emojis dans les badges - RENFORCÉ */
+.badge i,
+.badge .material-symbols-rounded,
+.badge .fas,
+.badge .far,
+.badge .fab {
+  color: white !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.7)) !important;
+}
+
+/* Emojis dans la navigation - RENFORCÉ */
+.nav-link i,
+.nav-link .material-symbols-rounded,
+.nav-link .fas,
+.nav-link .far,
+.nav-link .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Emojis dans les titres de sections - RENFORCÉ */
+.section-title i,
+.section-title .material-symbols-rounded,
+.section-title .fas,
+.section-title .far,
+.section-title .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Emojis dans les statistiques - RENFORCÉ */
+.stats-card i,
+.stats-card .material-symbols-rounded,
+.stats-card .fas,
+.stats-card .far,
+.stats-card .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* Emojis dans les icônes de formes - RENFORCÉ */
+.icon-shape i,
+.icon-shape .material-symbols-rounded,
+.icon-shape .fas,
+.icon-shape .far,
+.icon-shape .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6)) !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES COULEURS SPÉCIFIQUES
+   ============================================ */
+
+/* Boutons success (verts) */
+.btn-success i,
+.btn-success .material-symbols-rounded,
+.btn-success .fas,
+.btn-success .far,
+.btn-success .fab {
+  color: white !important;
+}
+
+.btn-outline-success:hover i,
+.btn-outline-success:hover .material-symbols-rounded,
+.btn-outline-success:hover .fas,
+.btn-outline-success:hover .far,
+.btn-outline-success:hover .fab {
+  color: white !important;
+}
+
+/* Boutons warning (orange) */
+.btn-warning i,
+.btn-warning .material-symbols-rounded,
+.btn-warning .fas,
+.btn-warning .far,
+.btn-warning .fab {
+  color: white !important;
+}
+
+.btn-outline-warning:hover i,
+.btn-outline-warning:hover .material-symbols-rounded,
+.btn-outline-warning:hover .fas,
+.btn-outline-warning:hover .far,
+.btn-outline-warning:hover .fab {
+  color: white !important;
+}
+
+/* Boutons info (bleu) */
+.btn-info i,
+.btn-info .material-symbols-rounded,
+.btn-info .fas,
+.btn-info .far,
+.btn-info .fab {
+  color: white !important;
+}
+
+.btn-outline-info:hover i,
+.btn-outline-info:hover .material-symbols-rounded,
+.btn-outline-info:hover .fas,
+.btn-outline-info:hover .far,
+.btn-outline-info:hover .fab {
+  color: white !important;
+}
+
+/* Boutons primary (bleu) */
+.btn-primary i,
+.btn-primary .material-symbols-rounded,
+.btn-primary .fas,
+.btn-primary .far,
+.btn-primary .fab {
+  color: white !important;
+}
+
+.btn-outline-primary:hover i,
+.btn-outline-primary:hover .material-symbols-rounded,
+.btn-outline-primary:hover .fas,
+.btn-outline-primary:hover .far,
+.btn-outline-primary:hover .fab {
+  color: white !important;
+}
+
+/* Boutons danger (rouge) */
+.btn-danger i,
+.btn-danger .material-symbols-rounded,
+.btn-danger .fas,
+.btn-danger .far,
+.btn-danger .fab {
+  color: white !important;
+}
+
+.btn-outline-danger:hover i,
+.btn-outline-danger:hover .material-symbols-rounded,
+.btn-outline-danger:hover .fas,
+.btn-outline-danger:hover .far,
+.btn-outline-danger:hover .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES GRADIENTS
+   ============================================ */
+
+/* Gradients success */
+.bg-gradient-success i,
+.bg-gradient-success .material-symbols-rounded,
+.bg-gradient-success .fas,
+.bg-gradient-success .far,
+.bg-gradient-success .fab {
+  color: white !important;
+}
+
+/* Gradients warning */
+.bg-gradient-warning i,
+.bg-gradient-warning .material-symbols-rounded,
+.bg-gradient-warning .fas,
+.bg-gradient-warning .far,
+.bg-gradient-warning .fab {
+  color: white !important;
+}
+
+/* Gradients info */
+.bg-gradient-info i,
+.bg-gradient-info .material-symbols-rounded,
+.bg-gradient-info .fas,
+.bg-gradient-info .far,
+.bg-gradient-info .fab {
+  color: white !important;
+}
+
+/* Gradients primary */
+.bg-gradient-primary i,
+.bg-gradient-primary .material-symbols-rounded,
+.bg-gradient-primary .fas,
+.bg-gradient-primary .far,
+.bg-gradient-primary .fab {
+  color: white !important;
+}
+
+/* Gradients danger */
+.bg-gradient-danger i,
+.bg-gradient-danger .material-symbols-rounded,
+.bg-gradient-danger .fas,
+.bg-gradient-danger .far,
+.bg-gradient-danger .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES CONTEXTES SPÉCIAUX
+   ============================================ */
+
+/* Sidebar navigation */
+.sidenav .nav-link i,
+.sidenav .nav-link .material-symbols-rounded,
+.sidenav .nav-link .fas,
+.sidenav .nav-link .far,
+.sidenav .nav-link .fab {
+  color: white !important;
+}
+
+/* Navbar */
+.navbar .nav-link i,
+.navbar .nav-link .material-symbols-rounded,
+.navbar .nav-link .fas,
+.navbar .nav-link .far,
+.navbar .nav-link .fab {
+  color: white !important;
+}
+
+/* Breadcrumb */
+.breadcrumb i,
+.breadcrumb .material-symbols-rounded,
+.breadcrumb .fas,
+.breadcrumb .far,
+.breadcrumb .fab {
+  color: white !important;
+}
+
+/* Alerts */
+.alert i,
+.alert .material-symbols-rounded,
+.alert .fas,
+.alert .far,
+.alert .fab {
+  color: white !important;
+}
+
+/* Progress bars */
+.progress-bar i,
+.progress-bar .material-symbols-rounded,
+.progress-bar .fas,
+.progress-bar .far,
+.progress-bar .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES FORMULAIRES
+   ============================================ */
+
+/* Labels avec icônes */
+.form-label i,
+.form-label .material-symbols-rounded,
+.form-label .fas,
+.form-label .far,
+.form-label .fab {
+  color: white !important;
+}
+
+/* Input groups */
+.input-group-text i,
+.input-group-text .material-symbols-rounded,
+.input-group-text .fas,
+.input-group-text .far,
+.input-group-text .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES TABLEAUX
+   ============================================ */
+
+/* En-têtes de tableaux */
+.table thead th i,
+.table thead th .material-symbols-rounded,
+.table thead th .fas,
+.table thead th .far,
+.table thead th .fab {
+  color: white !important;
+}
+
+/* Cellules de tableaux avec fond coloré */
+.table td[class*="bg-"] i,
+.table td[class*="bg-"] .material-symbols-rounded,
+.table td[class*="bg-"] .fas,
+.table td[class*="bg-"] .far,
+.table td[class*="bg-"] .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EMOJIS BLANCS DANS LES PAGES SPÉCIFIQUES
+   ============================================ */
+
+/* Page de ventes */
+.page-ventes i,
+.page-ventes .material-symbols-rounded,
+.page-ventes .fas,
+.page-ventes .far,
+.page-ventes .fab {
+  color: white !important;
+}
+
+/* Page de réservations */
+.page-reservations i,
+.page-reservations .material-symbols-rounded,
+.page-reservations .fas,
+.page-reservations .far,
+.page-reservations .fab {
+  color: white !important;
+}
+
+/* Page de stocks */
+.page-stocks i,
+.page-stocks .material-symbols-rounded,
+.page-stocks .fas,
+.page-stocks .far,
+.page-stocks .fab {
+  color: white !important;
+}
+
+/* Page de factures */
+.page-factures i,
+.page-factures .material-symbols-rounded,
+.page-factures .fas,
+.page-factures .far,
+.page-factures .fab {
+  color: white !important;
+}
+
+/* ============================================
+   EXCEPTIONS - EMOJIS QUI RESTENT COLORÉS
+   ============================================ */
+
+/* Emojis dans les textes normaux (sans fond coloré) */
+.text-success i,
+.text-warning i,
+.text-info i,
+.text-primary i,
+.text-danger i,
+.text-secondary i,
+.text-muted i {
+  color: inherit !important;
+}
+
+/* Emojis dans les liens */
+a:not(.btn):not(.nav-link) i,
+a:not(.btn):not(.nav-link) .material-symbols-rounded,
+a:not(.btn):not(.nav-link) .fas,
+a:not(.btn):not(.nav-link) .far,
+a:not(.btn):not(.nav-link) .fab {
+  color: inherit !important;
+}
+
+/* Emojis dans les paragraphes et textes */
+p i,
+span i,
+div i,
+h1 i, h2 i, h3 i, h4 i, h5 i, h6 i {
+  color: inherit !important;
+}
+
+/* ============================================
+   RENFORCEMENT POUR LES ÉLÉMENTS CRITIQUES
+   ============================================ */
+
+/* Boutons d'action principaux - TRÈS VISIBLE */
+.btn.btn-lg i,
+.btn.btn-lg .material-symbols-rounded,
+.btn.btn-lg .fas,
+.btn.btn-lg .far,
+.btn.btn-lg .fab {
+  color: white !important;
+  font-size: 1.3em !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8)) !important;
+  font-weight: bold !important;
+}
+
+/* Boutons flottants - TRÈS VISIBLE */
+.btn-floating i,
+.btn-floating .material-symbols-rounded,
+.btn-floating .fas,
+.btn-floating .far,
+.btn-floating .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* Icônes de statut - TRÈS VISIBLE */
+.status-icon i,
+.status-icon .material-symbols-rounded,
+.status-icon .fas,
+.status-icon .far,
+.status-icon .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* ============================================
+   EMOJIS ULTRA VISIBLES POUR FORMULAIRES
+   ============================================ */
+
+/* Titres de sections dans formulaires */
+.form-section-title i,
+.form-section-title .material-symbols-rounded,
+.form-section-title .fas,
+.form-section-title .far,
+.form-section-title .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9)) !important;
+  font-size: 1.2em !important;
+  font-weight: bold !important;
+}
+
+/* Icônes dans les labels de formulaires */
+.form-label i,
+.form-label .material-symbols-rounded,
+.form-label .fas,
+.form-label .far,
+.form-label .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) !important;
+  font-size: 1.1em !important;
+}
+
+/* ============================================
+   EMOJIS ULTRA VISIBLES POUR NAVIGATION
+   ============================================ */
+
+/* Sidebar navigation - ULTRA VISIBLE */
+.sidenav .nav-link i,
+.sidenav .nav-link .material-symbols-rounded,
+.sidenav .nav-link .fas,
+.sidenav .nav-link .far,
+.sidenav .nav-link .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  font-size: 1.2em !important;
+}
+
+/* Navbar - ULTRA VISIBLE */
+.navbar .nav-link i,
+.navbar .nav-link .material-symbols-rounded,
+.navbar .nav-link .fas,
+.navbar .nav-link .far,
+.navbar .nav-link .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  font-size: 1.2em !important;
+}
+
+/* ============================================
+   EMOJIS ULTRA VISIBLES POUR PAGES SPÉCIFIQUES
+   ============================================ */
+
+/* Page de réservations - Formulaires */
+.reservation-form i,
+.reservation-form .material-symbols-rounded,
+.reservation-form .fas,
+.reservation-form .far,
+.reservation-form .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  font-size: 1.3em !important;
+  font-weight: bold !important;
+}
+
+/* Page de stocks - Formulaires */
+.stock-form i,
+.stock-form .material-symbols-rounded,
+.stock-form .fas,
+.stock-form .far,
+.stock-form .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  font-size: 1.3em !important;
+  font-weight: bold !important;
+}
+
+/* Page de ventes - Boutons d'action */
+.ventes-page i,
+.ventes-page .material-symbols-rounded,
+.ventes-page .fas,
+.ventes-page .far,
+.ventes-page .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  font-size: 1.2em !important;
+}
+
+/* ============================================
+   EMOJIS ULTRA VISIBLES - SÉLECTEURS GÉNÉRAUX
+   ============================================ */
+
+/* Tous les emojis dans les éléments avec fond coloré */
+[class*="bg-gradient"] i,
+[class*="bg-gradient"] .material-symbols-rounded,
+[class*="bg-gradient"] .fas,
+[class*="bg-gradient"] .far,
+[class*="bg-gradient"] .fab {
+  color: white !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+}
+
+/* Tous les emojis dans les boutons */
+button i,
+button .material-symbols-rounded,
+button .fas,
+button .far,
+button .fab {
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.8)) !important;
+}
+
+/* ============================================
+   RESPONSIVE - EMOJIS BLANCS SUR MOBILE
+   ============================================ */
+
+@media (max-width: 767px) {
+  /* Renforcer la visibilité sur mobile */
+  .btn i,
+  .btn .material-symbols-rounded,
+  .btn .fas,
+  .btn .far,
+  .btn .fab {
+    color: white !important;
+    font-size: 1.3em !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  }
+  
+  /* Icônes plus grandes sur mobile pour meilleure visibilité */
+  .nav-link i,
+  .nav-link .material-symbols-rounded,
+  .nav-link .fas,
+  .nav-link .far,
+  .nav-link .fab {
+    color: white !important;
+    font-size: 1.4em !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8) !important;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 1)) !important;
+  }
+  
+  /* Formulaires sur mobile - TRÈS VISIBLES */
+  .form-section-title i,
+  .form-section-title .material-symbols-rounded,
+  .form-section-title .fas,
+  .form-section-title .far,
+  .form-section-title .fab {
+    color: white !important;
+    font-size: 1.5em !important;
+    text-shadow: 0 3px 6px rgba(0, 0, 0, 0.9) !important;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 1)) !important;
+    font-weight: bold !important;
+  }
+}

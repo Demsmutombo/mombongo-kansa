@@ -1,0 +1,128 @@
+/* Palette de couleurs Mombongo */
+:root {
+  --mombongo-primary: #17a2b8;
+  --mombongo-secondary: #007bff;
+  --mombongo-success: #28a745;
+  --mombongo-warning: #ffc107;
+  --mombongo-danger: #dc3545;
+  --mombongo-info: #17a2b8;
+  --mombongo-light: #f8f9fa;
+  --mombongo-dark: #343a40;
+  
+  /* Gradients Mombongo */
+  --mombongo-gradient-primary: linear-gradient(195deg, #49a3f1 0%, #1A73E8 100%);
+  --mombongo-gradient-info: linear-gradient(195deg, #17a2b8 0%, #007bff 100%);
+  --mombongo-gradient-success: linear-gradient(195deg, #28a745 0%, #20c997 100%);
+  --mombongo-gradient-warning: linear-gradient(195deg, #ffc107 0%, #fd7e14 100%);
+  --mombongo-gradient-danger: linear-gradient(195deg, #dc3545 0%, #e83e8c 100%);
+  
+  /* Background gradients */
+  --mombongo-bg-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --mombongo-bg-light: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+/* Classes utilitaires Mombongo */
+.text-mombongo-primary {
+  color: var(--mombongo-primary) !important;
+}
+
+.bg-mombongo-primary {
+  background-color: var(--mombongo-primary) !important;
+}
+
+.bg-gradient-mombongo {
+  background: var(--mombongo-gradient-primary) !important;
+}
+
+.bg-gradient-mombongo-info {
+  background: var(--mombongo-gradient-info) !important;
+}
+
+/* Override Material Dashboard colors */
+.bg-gradient-info {
+  background: var(--mombongo-gradient-info) !important;
+}
+
+.text-info {
+  color: var(--mombongo-primary) !important;
+}
+
+.btn.bg-gradient-info {
+  background: var(--mombongo-gradient-info) !important;
+  border: none;
+}
+
+.btn.bg-gradient-info:hover {
+  background: linear-gradient(195deg, #1A73E8 0%, #49a3f1 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.14), 0 7px 10px -5px rgba(23, 162, 184, 0.4);
+}
+
+/* Navbar brand gradient */
+.navbar-brand .gradient-text {
+  background: linear-gradient(310deg, #17a2b8 0%, #007bff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+}
+
+/* Card shadows with Mombongo colors */
+.card {
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.14), 0 7px 10px -5px rgba(23, 162, 184, 0.4);
+}
+
+/* Input focus colors */
+.input-group-outline.is-focused .form-control {
+  border-color: var(--mombongo-primary) !important;
+}
+
+.input-group-outline.is-focused .form-label {
+  color: var(--mombongo-primary) !important;
+}
+
+/* Alert colors */
+.alert-info {
+  background-color: rgba(23, 162, 184, 0.1);
+  border-color: var(--mombongo-primary);
+  color: var(--mombongo-primary);
+}
+
+/* Progress bars */
+.progress-bar {
+  background: var(--mombongo-gradient-info);
+}
+
+/* Badges */
+.badge-info {
+  background-color: var(--mombongo-primary);
+}
+
+/* Links */
+a.text-info:hover {
+  color: var(--mombongo-secondary) !important;
+}
+
+/* Form switches */
+.form-check-input:checked {
+  background-color: var(--mombongo-primary);
+  border-color: var(--mombongo-primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mombongo-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mombongo-secondary);
+}
+
